@@ -114,7 +114,7 @@ export async function searchTesco(query, options = {}) {
 
     return finalResults;
   } catch (err) {
-    console.error(`[tesco] Error searching for "${query}":`, err.message);
+    console.error('[tesco] Error searching for "%s":', query, err.message);
     return ERROR_RESULT;
   } finally {
     if (context) {

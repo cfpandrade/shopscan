@@ -6,7 +6,7 @@ export PORT=3001
 export DB_PATH="${DB_PATH:-/data/shopscan.db}"
 
 if [ -f /data/options.json ]; then
-  export SHOPSCAN_COUNTRY="$(
+  SHOPSCAN_COUNTRY="$(
     python3 - <<'PY'
 import json
 from pathlib import Path
@@ -24,6 +24,7 @@ except Exception:
 print(country)
 PY
   )"
+  export SHOPSCAN_COUNTRY
 else
   export SHOPSCAN_COUNTRY="Ireland"
 fi

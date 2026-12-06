@@ -20,7 +20,7 @@ router.get('/:query', async (req, res) => {
       dunnes: dunnesResults,
     });
   } catch (err) {
-    console.error(`[prices GET /${req.params.query}]`, err);
+    console.error('[prices GET /%s]', req.params.query, err);
     res.status(500).json({ error: 'Failed to fetch prices' });
   }
 });

@@ -519,7 +519,7 @@ router.patch('/:id', (req, res) => {
 
     res.json(formatItem(updated));
   } catch (err) {
-    console.error(`[list PATCH /${req.params.id}]`, err);
+    console.error('[list PATCH /%s]', req.params.id, err);
     res.status(500).json({ error: 'Failed to update item' });
   }
 });
@@ -552,7 +552,7 @@ router.delete('/:id', (req, res) => {
     }
     res.status(204).send();
   } catch (err) {
-    console.error(`[list DELETE /${req.params.id}]`, err);
+    console.error('[list DELETE /%s]', req.params.id, err);
     res.status(500).json({ error: 'Failed to delete item' });
   }
 });
@@ -612,7 +612,7 @@ router.post('/:id/refresh-prices', async (req, res) => {
       },
     });
   } catch (err) {
-    console.error(`[list POST /${req.params.id}/refresh-prices]`, err);
+    console.error('[list POST /%s/refresh-prices]', req.params.id, err);
     res.status(500).json({ error: 'Failed to refresh prices' });
   }
 });
@@ -664,7 +664,7 @@ router.post('/:id/force-refresh', async (req, res) => {
 
     res.json({ id: item.id, prices: refreshedPrices });
   } catch (err) {
-    console.error(`[list POST /${req.params.id}/force-refresh]`, err);
+    console.error('[list POST /%s/force-refresh]', req.params.id, err);
     res.status(500).json({ error: 'Failed to force refresh item' });
   }
 });
@@ -719,7 +719,7 @@ router.post('/:id/pin-product', async (req, res) => {
 
     res.json(formatItem(updated));
   } catch (err) {
-    console.error(`[list POST /${req.params.id}/pin-product]`, err);
+    console.error('[list POST /%s/pin-product]', req.params.id, err);
     res.status(500).json({ error: 'Failed to pin product' });
   }
 });

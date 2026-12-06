@@ -119,7 +119,7 @@ export async function searchDunnes(query, options = {}) {
 
     return finalResults;
   } catch (err) {
-    console.error(`[dunnes] Error searching for "${query}":`, err.message);
+    console.error('[dunnes] Error searching for "%s":', query, err.message);
     return ERROR_RESULT;
   } finally {
     if (context) {

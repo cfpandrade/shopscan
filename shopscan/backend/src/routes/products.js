@@ -24,7 +24,7 @@ router.get('/barcode/:barcode', async (req, res) => {
 
     res.json(product);
   } catch (err) {
-    console.error(`[products GET /barcode/${req.params.barcode}]`, err);
+    console.error('[products GET /barcode/%s]', req.params.barcode, err);
     res.status(500).json({ error: 'Failed to look up product' });
   }
 });

@@ -68,7 +68,7 @@ export async function lookupBarcode(barcode) {
 
     return product;
   } catch (err) {
-    console.error(`[openFoodFacts] Network/parse error for barcode ${barcode}:`, err.message);
+    console.error('[openFoodFacts] Network/parse error for barcode %s:', barcode, err.message);
     return null;
   }
 }
