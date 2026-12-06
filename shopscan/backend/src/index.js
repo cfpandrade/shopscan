@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import rateLimit from 'express-rate-limit';
 import { initDb } from './db.js';
 import listRouter from './routes/list.js';
 import productsRouter from './routes/products.js';
@@ -28,6 +29,9 @@ app.get('/health', (_req, res) => {
 });
 
 // ── API routes ────────────────────────────────────────────────────────────────
+// A generous limit per address on every API route: the app itself never comes near it, a runaway script or a scan does.
+// Behind the add-on's nginx every request comes from the same address, so it is in practice a limit for the whole add-on.
+app.use('/api', rateLimit({ windowMs: 60_000, limit: 600, standardHeaders: 'draft-7', legacyHeaders: false, validate: { trustProxy: false } }));
 app.use('/api/list', listRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/prices', pricesRouter);
