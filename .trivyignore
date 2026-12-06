@@ -1,0 +1,4 @@
+# shopscan/Dockerfile runs as root on purpose: it is a Home Assistant add-on, and the Supervisor mounts its /data owned by root.
+# Running as another user would leave it without access to its own data. Reviewed 06/12/2026.
+DS-0002
+AVD-DS-0002
